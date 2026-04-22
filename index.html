@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Stem Fair Pre-Order</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .error { color: red; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <h1>HydraSafe: Pre-Order</h1>
+    <p>Get the latest Hydrasafe: Water Safety Alert System! Rechargeable, portable, efficient! Perfect for your everyday use. Limited stock available! Order now to secure yours.</p>
+
+    <div id="error-list" class="error"></div>
+
+    <form id="orderForm" onsubmit="return handleOrder(event)">
+        <label>Customer Name:</label><br>
+        <input type="text" id="custName"><br><br>
+
+        <label>Product Variant:</label><br>
+        <select id="productName">
+            <option value="">--Select--</option>
+            <option value="Hydrasafe 250ML" data-price="1000">250ML (PHP 1000)</option>
+            <option value="Hydrasafe 350ML" data-price="1250">350ML (PHP 1250)</option>
+        </select><br><br>
+
+        <label>Quantity:</label><br>
+        <input type="number" id="quantity" min="1"><br><br>
+
+        <label>Pickup Method:</label><br>
+        <input type="radio" name="pickup" value="Delivery" onclick="toggleAddress(true)"> Delivery
+        <input type="radio" name="pickup" value="Meetup" onclick="toggleAddress(false)"> Meetup<br><br>
+
+        <div id="addressDiv" class="hidden">
+            <label>Address:</label><br>
+            <input type="text" id="address"><br><br>
+        </div>
+
+        <input type="checkbox" id="terms"> Accept Terms & Conditions<br><br>
+
+        <button type="submit">Submit Order</button>
+        <button type="button" onclick="loadPreviousOrder()">Load Previous Order</button>
+    </form>
+
+    <script src="script.js"></script>
+</body>
+</html>

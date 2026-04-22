@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Summary</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<h1>Order Summary</h1>
+
+<p><strong>Customer Name:</strong> <span id="name"></span></p>
+<p><strong>Product:</strong> <span id="product"></span></p>
+<p><strong>Quantity:</strong> <span id="quantity"></span></p>
+<p><strong>Total Amount:</strong> PHP <span id="total"></span></p>
+<p><strong>Pickup Method:</strong> <span id="pickup"></span></p>
+<p><strong>Address:</strong> <span id="address"></span></p>
+
+<h2>Thank you for your order!</h2>
+
+<script>
+function getCookie(name) {
+    let cookies = document.cookie.split("; ");
+    for (let c of cookies) {
+        let parts = c.split("=");
+        if (parts[0] === name) return decodeURIComponent(parts[1]);
+    }
+    return "";
+}
+
+// loads the data
+let name = getCookie("customerName");
+let product = localStorage.getItem("product");
+let price = localStorage.getItem("price");
+let quantity = localStorage.getItem("quantity");
+let pickup = localStorage.getItem("pickup");
+let address = localStorage.getItem("address");
+
+let total = price * quantity;
+
+document.getElementById("name").innerText = name;
+document.getElementById("product").innerText = product;
+document.getElementById("quantity").innerText = quantity;
+document.getElementById("total").innerText = total;
+document.getElementById("pickup").innerText = pickup;
+document.getElementById("address").innerText = pickup === "Delivery" ? address : "N/A";
+</script>
+
+</body>
+</html>

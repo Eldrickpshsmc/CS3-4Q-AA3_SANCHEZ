@@ -1,0 +1,59 @@
+/* SAME BASE AS STARTER */
+body {
+    font-family: Arial;
+    background-color: #f4f4f4;
+}
+
+/* CONTAINER (same but slightly improved) */
+.container {
+    width: 500px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 50px;
+    box-shadow: 0 0 12px rgba(0,0,0,0.15); /* slightly stronger */
+}
+
+/* INPUTS */
+input, select {
+    width: 95%;
+    padding: 8px;
+    margin: 8px 0;
+    border-radius: 5px; /* added */
+    border: 1px solid #ccc; /* added */
+}
+
+/* TERMS CHECKBOX */
+#terms {
+    width: auto; /* fix so it doesn't stretch */
+}
+
+/* BUTTONS */
+button {
+    padding: 10px;
+    width: 100%;
+    margin-top: 5px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px; /* added */
+}
+
+/* HOVER */
+button:hover {
+    background-color: #45a049;
+}
+
+/* ERROR */
+.error {
+    color: red;
+    margin-bottom: 10px;
+    min-height: 18px;
+}
+
+/* OPTIONAL: hide address when not needed */
+.hidden {
+    display: none;
+}
